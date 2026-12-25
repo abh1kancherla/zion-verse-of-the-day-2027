@@ -42,16 +42,17 @@ ${face('Bold', 'HindGuntur_600SemiBold.ttf')}
 *{box-sizing:border-box;margin:0}
 body{width:1080px;height:1350px;color:#fff;text-align:center;position:relative;overflow:hidden;background:#0A1024}
 #picture{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#shade{position:absolute;inset:0;background:linear-gradient(rgba(10,16,36,.45),rgba(10,16,36,.55) 50%,rgba(10,16,36,.6))}
-main{position:absolute;inset:0;padding:72px 84px 60px;display:flex;flex-direction:column;align-items:center}
-h1{font:400 40px/1.3 Bold} #date{font:400 32px/1.4 Sans;color:#E6ECFB}
-#words{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;justify-content:center}
+/* The people are in the upper half of the picture, so that part stays clear and the words go below. */
+#shade{position:absolute;inset:0;background:linear-gradient(rgba(10,16,36,.5),rgba(10,16,36,0) 15%,rgba(10,16,36,0) 34%,rgba(10,16,36,.74) 50%,rgba(10,16,36,.86))}
+main{position:absolute;inset:0;padding:40px 72px 40px;display:flex;flex-direction:column;align-items:center}
+h1{font:400 36px/1.3 Bold} #date{font:400 28px/1.4 Sans;color:#fff} h1,#date{text-shadow:0 1px 8px rgba(10,16,36,.8)}
+#words{height:700px;margin-top:auto;width:100%;display:flex;flex-direction:column;justify-content:center}
 #english{font-family:Words;font-size:1em;line-height:1.3;text-wrap:balance}
-#telugu{font-family:Sans;font-size:.68em;line-height:1.65;margin-top:.9em;text-wrap:balance}
-.ref{font:400 34px/1.5 Bold;color:#E6ECFB;margin-top:14px}
-footer{display:flex;align-items:center;gap:20px;font:400 34px/1 Bold} footer span{padding-top:6px}
-footer i{display:flex;width:84px;height:84px;border-radius:50%;background:#fff;align-items:center;justify-content:center}
-footer img{max-width:62px;max-height:62px}
+#telugu{font-family:Sans;font-size:.68em;line-height:1.55;margin-top:.7em;text-wrap:balance}
+.ref{font:400 28px/1.5 Bold;color:#E6ECFB;margin-top:8px}
+footer{display:flex;align-items:center;gap:16px;font:400 28px/1 Bold} footer span{padding-top:6px}
+footer i{display:flex;width:64px;height:64px;border-radius:50%;background:#fff;align-items:center;justify-content:center}
+footer img{max-width:48px;max-height:48px}
 </style><img id="picture"><div id="shade"></div><main><h1>Verse of the day</h1><div id="date"></div>
 <div id="words"><div><div id="english"></div><div class="ref" id="er"></div><div id="telugu"></div><div class="ref" id="tr"></div></div></div>
 <footer><i><img src="${data(path.join(root, 'assets/logo.png'), 'image/png')}"></i><span>Zion House of Prayer</span></footer></main>`;
@@ -74,9 +75,9 @@ footer img{max-width:62px;max-height:62px}
       for (const id of ['date', 'english', 'er', 'telugu', 'tr']) $(id).innerHTML = t[id];
       await Promise.all([document.fonts.ready, $('picture').decode()]);
       const box = $('words');
-      let size = 84;
+      let size = 68;
       box.style.fontSize = `${size}px`;
-      while (box.firstElementChild.offsetHeight > box.clientHeight - 60 && size > 30) box.style.fontSize = `${--size}px`;
+      while (box.firstElementChild.offsetHeight > box.clientHeight - 30 && size > 30) box.style.fontSize = `${--size}px`;
       return size > 30;
     }, {
       picture: read(dated[iso.slice(5)] ?? shared[n % shared.length]),
